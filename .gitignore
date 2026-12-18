@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ruff_cache/
+runs/
+*.parquet
+/data/*
+!/data/*.py
+!/data/languages.json
+!/data/vocabulary.json
+
+*.egg-info/
+build/
+dist/

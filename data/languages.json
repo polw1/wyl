@@ -1,0 +1,355 @@
+{
+  "eng": {
+    "name": "English",
+    "segmenter": "whitespace",
+    "sources": {
+      "en": "0190777a353e5a5ba63060cf7e2b58164a88421060bc435138e7e98caa358360"
+    }
+  },
+  "zho": {
+    "name": "Chinese",
+    "segmenter": "icu",
+    "sources": {
+      "zh-CN": "bb1320040f7a4fcd6e5641bc8f45a19bb0abb23ae383bc819c139d86d7379e27",
+      "zh-TW": "018825b9f421f823471021a0082f8a11708b9c7694a226671f97e504619ffada",
+      "zh-HK": "6d48a87bda6d13b040a0ad0fdc0b0854507528f0fd922c57dc9e390ccf4e6f3a"
+    }
+  },
+  "hin": {
+    "name": "Hindi",
+    "segmenter": "whitespace",
+    "sources": {
+      "hi": "47b5791ca63c8326fbe6f81ceea07770c1230f19433813a1b8f42ca67de71cbe"
+    }
+  },
+  "spa": {
+    "name": "Spanish",
+    "segmenter": "whitespace",
+    "sources": {
+      "es": "e4a7f0325010c263d37298818cb23326ef409739fe9225800745f4bee1027135"
+    }
+  },
+  "ara": {
+    "name": "Arabic",
+    "segmenter": "whitespace",
+    "sources": {
+      "ar": "57e727badee79d2878fcb68b6c523d46f140fa215299766d21a435f054d46201"
+    }
+  },
+  "fra": {
+    "name": "French",
+    "segmenter": "whitespace",
+    "sources": {
+      "fr": "acae139b7361773f100a05c60369f6fbe37e4450f093f6fe92ba564b4a30c03b"
+    }
+  },
+  "urd": {
+    "name": "Urdu",
+    "segmenter": "whitespace",
+    "sources": {
+      "ur": "9ee0a49eb519fa0ea7b5908bd2b3a0ed8a8c02aa52f424af380ac7400c3b3f05"
+    }
+  },
+  "ben": {
+    "name": "Bengali",
+    "segmenter": "whitespace",
+    "sources": {
+      "bn": "f4c2852bf499c0b40ceff9d817c0f55015e363bcaee53eec9fe6f14974c99d12"
+    }
+  },
+  "por": {
+    "name": "Portuguese",
+    "segmenter": "whitespace",
+    "sources": {
+      "pt": "d752f49c5d5a95c254585e55a5bfcb91f8a2386d8a24729cfdadca6da16381a5"
+    }
+  },
+  "pan": {
+    "name": "Panjabi",
+    "segmenter": "whitespace",
+    "sources": {
+      "pa-IN": "c79faa39468866b36be29a5e40c4360d51d58c136582cead8dd7b8271169b9b5"
+    }
+  },
+  "rus": {
+    "name": "Russian",
+    "segmenter": "whitespace",
+    "sources": {
+      "ru": "fd9b404b2b5fb795fd5d77a9256d3bb23fcdeeecfc17a45ba1cb6c1e277fbd07"
+    }
+  },
+  "swa": {
+    "name": "Swahili (macrolanguage)",
+    "segmenter": "whitespace",
+    "sources": {
+      "sw": "c82a784dade04d2c979fe079bd60cc0a96bd7f5cecac3cca34a734ab80c36e63"
+    }
+  },
+  "ind": {
+    "name": "Indonesian",
+    "segmenter": "whitespace",
+    "sources": {
+      "id": "edadb154f6703868f55617242a2d03256cfd5a88e08e4e4e0026950870aef746"
+    }
+  },
+  "deu": {
+    "name": "German",
+    "segmenter": "whitespace",
+    "sources": {
+      "de": "3124798fe600a9201a595cea738a4bb87aab7830b7dee93579d69c524030b3d3"
+    }
+  },
+  "jpn": {
+    "name": "Japanese",
+    "segmenter": "icu",
+    "sources": {
+      "ja": "a92299f4df79461696d0a3871b70a89157c32ae43290613274c4f4693a39ee65"
+    }
+  },
+  "mar": {
+    "name": "Marathi",
+    "segmenter": "whitespace",
+    "sources": {
+      "mr": "633979c3a8bcca249f72e8b77ca6b5cecfc7cadfdc7fde5ab4c653eeafb9fc76"
+    }
+  },
+  "vie": {
+    "name": "Vietnamese",
+    "segmenter": "whitespace",
+    "sources": {
+      "vi": "97275754162f2df72928e018de6ddd38848a4b00ccdbca642e8401d1948b1d58"
+    }
+  },
+  "tam": {
+    "name": "Tamil",
+    "segmenter": "whitespace",
+    "sources": {
+      "ta": "f359d52adfc944a39ef7f628b0f090420f8b34fbdad0a2eaf3fc51edfdbad85b"
+    }
+  },
+  "fas": {
+    "name": "Persian",
+    "segmenter": "whitespace",
+    "sources": {
+      "fa": "a5d65f26dd9592d213035ed75fd953dfa177243fef84aa8e86034186fdc1b345"
+    }
+  },
+  "tur": {
+    "name": "Turkish",
+    "segmenter": "whitespace",
+    "sources": {
+      "tr": "715fc74903f3e86af994d13e31bfe97d96737ab0e0536d362d5a352f715d927e"
+    }
+  },
+  "kor": {
+    "name": "Korean",
+    "segmenter": "whitespace",
+    "sources": {
+      "ko": "699257900dc1c928554d46c344015efe9586cd8989ff5196c22401a12a54412c"
+    }
+  },
+  "ita": {
+    "name": "Italian",
+    "segmenter": "whitespace",
+    "sources": {
+      "it": "d37e7223bef8742e07a4ac79cd5d526cc409d015511a9e3c637a0f5ed14045df"
+    }
+  },
+  "pus": {
+    "name": "Pushto",
+    "segmenter": "whitespace",
+    "sources": {
+      "ps": "db826ca91bd66328ee82e45538861bf43bf606b6593907db63aba12f35f762c9"
+    }
+  },
+  "tha": {
+    "name": "Thai",
+    "segmenter": "icu",
+    "sources": {
+      "th": "480fd4ffdc86d63fcb274a4b7ed94a6dcabaa5e800fe23b5eba853a4fdc1f80c"
+    }
+  },
+  "pcm": {
+    "name": "Nigerian Pidgin",
+    "segmenter": "whitespace",
+    "sources": {
+      "pcm": "20245eca281d41d1aa32e870b4a01d68c15ac3d0c9460850a4d5cd461c105366"
+    }
+  },
+  "mal": {
+    "name": "Malayalam",
+    "segmenter": "whitespace",
+    "sources": {
+      "ml": "5d6099492711d4fffb8b1a457521caec03cf2e02e08e7fcf32abc2b8bb868e98"
+    }
+  },
+  "ori": {
+    "name": "Oriya (macrolanguage)",
+    "segmenter": "whitespace",
+    "sources": {
+      "or": "376797897aa8365418f0f854fb3dfb6cb5141555394608e28cf569d2997f2d7b"
+    }
+  },
+  "hau": {
+    "name": "Hausa",
+    "segmenter": "whitespace",
+    "sources": {
+      "ha": "d89441394c016972bb425f9074f694905358f1dac49273cc20c50d6cc197e6c8"
+    }
+  },
+  "snd": {
+    "name": "Sindhi",
+    "segmenter": "whitespace",
+    "sources": {
+      "sd": "3123c1d5800064130c2f652a683d8ae23dee90e02a5c76c9890dacad6372f684"
+    }
+  },
+  "pol": {
+    "name": "Polish",
+    "segmenter": "whitespace",
+    "sources": {
+      "pl": "d5774fc36b834b2e16beb77e684c6e8669182053e64659233d930ad97fa4baae"
+    }
+  },
+  "amh": {
+    "name": "Amharic",
+    "segmenter": "whitespace",
+    "sources": {
+      "am": "b18205fab462ab4c69feaa029f696156249d6c9909f204a8a997c93dc2aa483f"
+    }
+  },
+  "uzb": {
+    "name": "Uzbek",
+    "segmenter": "whitespace",
+    "sources": {
+      "uz": "fd0daa56da7ebb283f191b783d62d198e2b2d8a3485e1d7123f0c45a63e6e359"
+    }
+  },
+  "nld": {
+    "name": "Dutch",
+    "segmenter": "whitespace",
+    "sources": {
+      "nl": "e00a9b66a450c24b5a279c604c6d67ae6b1f61289d62354ac01de8a9743b68fb"
+    }
+  },
+  "aze": {
+    "name": "Azerbaijani",
+    "segmenter": "whitespace",
+    "sources": {
+      "az": "9b5bfa1f04b0ad98c9336767bc58249b0c1e23d6ee00b0a8824ffb8646d28149"
+    }
+  },
+  "yor": {
+    "name": "Yoruba",
+    "segmenter": "whitespace",
+    "sources": {
+      "yo": "1de60af8f29eff4bf1ea9c57ff2530ab2253df50ba7bb44c7c3b9a21d1689915"
+    }
+  },
+  "ibo": {
+    "name": "Igbo",
+    "segmenter": "whitespace",
+    "sources": {
+      "ig": "a5c61ed86f0d4cc778df12dab9f93210aa90dd6d42d28467f17d595674160cd9"
+    }
+  },
+  "skr": {
+    "name": "Saraiki",
+    "segmenter": "whitespace",
+    "sources": {
+      "skr": "8e5244d0fff05226708ed2021fa595c716feba8ea05d14502c3de8a716a18b12"
+    }
+  },
+  "ukr": {
+    "name": "Ukrainian",
+    "segmenter": "whitespace",
+    "sources": {
+      "uk": "47a205accecb20cf8d99eb3bdd3a4f90d90591ae4035636af75dac2b3f66764a"
+    }
+  },
+  "nep": {
+    "name": "Nepali (macrolanguage)",
+    "segmenter": "whitespace",
+    "sources": {
+      "ne-NP": "60b4863e9dd2a7b9745be6040d6c5cf1439c432d94129a770022397188894b48"
+    }
+  },
+  "ron": {
+    "name": "Romanian",
+    "segmenter": "whitespace",
+    "sources": {
+      "ro": "a9effcd7026c149a4f9008bed7604d7f298aaa24beb7c54672446a5ff81a39f0"
+    }
+  },
+  "asm": {
+    "name": "Assamese",
+    "segmenter": "whitespace",
+    "sources": {
+      "as": "84dd89447b4fd4723f3d354d6825832495f2c23d550352c2865e477f51b602d4"
+    }
+  },
+  "zul": {
+    "name": "Zulu",
+    "segmenter": "whitespace",
+    "sources": {
+      "zu": "2da2d9fe1a7500e889f121346d8c3ff33242e83810fbbbb13452016f6974739c"
+    }
+  },
+  "kaz": {
+    "name": "Kazakh",
+    "segmenter": "whitespace",
+    "sources": {
+      "kk": "d3be6b6bf7ca8c85f08e80e43e318232330d20992cd5b3fa57cb6f15ad3a358f"
+    }
+  },
+  "swe": {
+    "name": "Swedish",
+    "segmenter": "whitespace",
+    "sources": {
+      "sv-SE": "2626f7bb3cf1cc9af55f48dcd2089601497fdc4d123057c2bcd93e5fba031a02"
+    }
+  },
+  "ces": {
+    "name": "Czech",
+    "segmenter": "whitespace",
+    "sources": {
+      "cs": "e28c03bda2bc027e71e2e2a06c20caed8dff6c11cd7fa4d33a2b867103cdf5a6"
+    }
+  },
+  "hun": {
+    "name": "Hungarian",
+    "segmenter": "whitespace",
+    "sources": {
+      "hu": "73c686a70447bf3d51e30a7185b24141a79d3c77d1ee1e9ea99254636cc91ccc"
+    }
+  },
+  "ell": {
+    "name": "Modern Greek (1453-)",
+    "segmenter": "whitespace",
+    "sources": {
+      "el": "d316f941d0c93bc6c60494b779dfb79eebed193746e79caadde7ae87407b9c57",
+      "el-CY": "74adabdd9f7cdd844b62796b2a587a6f3cac92e075b1548b77a939842111bca9"
+    }
+  },
+  "kin": {
+    "name": "Kinyarwanda",
+    "segmenter": "whitespace",
+    "sources": {
+      "rw": "62f6a8e2a46a4f7b4b4a6b1229acecebdff5bc17ddf0097991416558416da444"
+    }
+  },
+  "tgk": {
+    "name": "Tajik",
+    "segmenter": "whitespace",
+    "sources": {
+      "tg": "599d754098af646278899a8ef3cddb20b6bbb90d9db300d88cbefa745e9d8b99"
+    }
+  },
+  "lua": {
+    "name": "Luba-Lulua",
+    "segmenter": "whitespace",
+    "sources": {
+      "lua": "126e09d262563b6264c0644eaa20eb9287addd5cc1eadb1dbaceb91d9a6d5ea0"
+    }
+  }
+}
