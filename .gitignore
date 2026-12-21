@@ -5,6 +5,7 @@ runs/
 *.parquet
 /data/*
 !/data/*.py
+!/data/README.md
 !/data/languages.json
 !/data/vocabulary.json
 

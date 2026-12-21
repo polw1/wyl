@@ -1,4 +1,4 @@
-"""Train the three-word character CNN with temperature sampling."""
+"""Train the three-word CNN and Transformer with temperature sampling."""
 
 import argparse
 import json
@@ -13,13 +13,13 @@ from torch.nn.utils.rnn import pad_sequence
 
 if __package__:
     from .data.tokenization import PAD, UNK
-    from .model import classify, create, encode
+    from .model import DEFAULT, create, forward
 else:
     from data.tokenization import PAD, UNK
-    from model import classify, create, encode
+    from model import DEFAULT, create, forward
 
-ALPHA = 0.7
-SEED = 42
+ALPHA = 0.0
+SEED = 17
 BATCH_SIZE = 256
 EPOCHS = 10
 
@@ -133,12 +133,12 @@ def batches(stream, device):
 
 
 @torch.inference_mode()
-def validate(weights, stream, n, device):
+def validate(weights, stream, n, device, space):
     weights.eval()
     confusion = torch.zeros(n, n, dtype=torch.long)
     nll = 0
     for x, y in batches(stream, device):
-        logits = classify(weights, encode(weights, x.to(device)))
+        logits, _ = forward(weights, x, space)
         nll -= (y * logits.log_softmax(1)).sum().item()
         confusion.index_add_(1, logits.argmax(1).cpu(), y.T.cpu())
     if (confusion.sum(1) == 0).any():
@@ -176,20 +176,19 @@ def train(data, output, vocab):
             targets = y.float()
             targets /= targets.sum(1, keepdim=True)
             optimizer.zero_grad(set_to_none=True)
-            z = encode(weights, x)
-            loss = focal_loss(classify(weights, z), targets) + 0.1 * sigreg(
-                z, directions
-            )
+            logits, z = forward(weights, x, space)
+            loss = focal_loss(logits, targets) + 0.1 * sigreg(z, directions)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(
                 weights.parameters(), 1, error_if_nonfinite=True
             )
             optimizer.step()
         metrics = validate(
-            weights, rows(data / "validation.parquet", limit, n), n, device
+            weights, rows(data / "validation.parquet", limit, n), n, device, space
         )
         torch.save(
             {
+                "architecture": "V0",
                 "epoch": epoch + 1,
                 "alpha": ALPHA,
                 "weights": weights.state_dict(),
@@ -215,7 +214,7 @@ if __name__ == "__main__":
         vocab = json.loads(vocabulary.read_text(encoding="utf-8"))
     else:
         vocab = torch.load(
-            Path(__file__).parent / "checkpoints/epoch-07.pt",
+            DEFAULT,
             map_location="cpu",
             weights_only=True,
         )["vocabulary"]

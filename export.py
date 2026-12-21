@@ -1,13 +1,17 @@
-"""Export a completed training checkpoint without optimizer state or local paths."""
+"""Export V0 inference weights with the original character and language order."""
 
 import argparse
 from pathlib import Path
 
 import torch
 
+if __package__:
+    from .model import DEFAULT, create
+else:
+    from model import DEFAULT, create
 
-def export(source):
-    state = torch.load(source, weights_only=True, map_location="cpu")
+
+def legacy_checkpoint(state):
     if (
         state["alfa"] != 0.7
         or state["inicio"]
@@ -33,14 +37,54 @@ def export(source):
             "confusion": result["confusao"],
         },
     }
-    path = Path(__file__).parent / "checkpoints" / f"epoch-{epoch:02d}.pt"
-    with path.open("xb") as f:
+    return checkpoint, DEFAULT.with_name(f"epoch-{epoch:02d}.pt")
+
+
+def export(source, destination=None):
+    state = torch.load(source, weights_only=True, map_location="cpu")
+    if "experimento" not in state:
+        checkpoint, default = legacy_checkpoint(state)
+    else:
+        checkpoint, default = hybrid_checkpoint(state), DEFAULT
+    with (destination or default).open("xb") as f:
         torch.save(checkpoint, f)
-    print(path)
+
+
+def hybrid_checkpoint(state):
+    if state["experimento"]["variante"] != "V0":
+        raise ValueError("Expected a character-based V0 checkpoint")
+    vocab = state["vocabulario"]
+    labels = sorted(vocab["idiomas"].items(), key=lambda item: item[1]["id"])
+    languages = {k: r["nome"] for k, r in labels}
+    tokens = {k: i for k, i in vocab["tokens"].items() if i < labels[0][1]["id"]}
+    names = {
+        "letras": "letters",
+        "projecao": "projection",
+        "saida": "output",
+        "pos": "position",
+        "bloco": "block",
+        "correcao": "correction",
+    }
+    weights = {
+        ".".join(names.get(k, k) for k in key.split(".")): value
+        for key, value in state["pesos"].items()
+    }
+    create(len(tokens), len(languages), "cpu").load_state_dict(weights)
+    return {
+        "architecture": "V0",
+        "step": state["passos"],
+        "alpha": state["plano"]["alfa"],
+        "weights": weights,
+        "vocabulary": {"tokens": tokens, "languages": languages},
+    }
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("files", type=Path, nargs="+")
-    for source in parser.parse_args().files:
-        export(source)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sources", type=Path, nargs="+")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.output and len(args.sources) != 1:
+        parser.error("--output requires one source")
+    for source in args.sources:
+        export(source, args.output)
