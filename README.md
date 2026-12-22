@@ -1,66 +1,66 @@
 # What's Your Language? (WYL)
 
-WYL identifies **50 languages from as few as three words**. The V0 release runs offline on CPU and targets low-end devices. Its 424,704 parameters and character vocabulary fit in a **1.87 MB checkpoint**. Runtime memory usage and inference latency remain unmeasured.
+WYL identifies **50 languages from three or more words**. It runs offline on CPU. The default [V1.2 checkpoint](checkpoints/v1.2.pt) contains 424,704 parameters and its vocabulary in **1.87 MB**. The design targets phones and low-end hardware. Device memory and latency still need measurement.
 
 ## Try it
 
-Use Python 3.11 or newer. From the repository root, run
+From the repository root with Python 3.11 or newer, run
 
 ```sh
 pip install -e .
-wyl "Eu gosto disso"
 wyl "Eu gosto de aprender novos idiomas."
+wyl "can we know" --model v1.2
+wyl "can we know" --model v0
+wyl "can we know" --model cnn
+wyl "Eu gosto disso" --checkpoint checkpoints/epoch-07.pt
 ```
 
-The first example ranks Portuguese first (99.96%). Scores are softmax estimates. Shared phrases and unsupported languages can be misleading. For languages without spaces, separate the words first.
+| Model | Input and network | Bundled weights | Top prediction for “can we know” |
+|---|---|---|---|
+| `cnn` | Character CNN | [Epoch 10](checkpoints/epoch-10.pt) | English 65.64% |
+| `v0` | Character CNN + Transformer | [V0](checkpoints/v0.pt) | Nigerian Pidgin 54.73% |
+| `v1.2` (default) | Character n-grams + CNN + Transformer | [Lowest pilot NLL, step 766,240](checkpoints/v1.2.pt) | English 99.99% |
+
+These are softmax scores for one example. Shared phrases and unsupported languages can receive high scores. Separate words with spaces before inference.
 
 ```python
-from wyl.model import load_checkpoint, predict
+from wyl.model import CHECKPOINTS, load_checkpoint, predict
 
-weights, vocabulary = load_checkpoint()
-print(predict(weights, vocabulary, "We love music")[:3])
+for name, path in CHECKPOINTS.items():
+    weights, vocabulary = load_checkpoint(path)
+    print(name, predict(weights, vocabulary, "I dey go")[:3])
 ```
 
-The default is [V0](checkpoints/v0.pt). Use `wyl "Eu gosto disso" --checkpoint checkpoints/epoch-07.pt` to run the previous release.
+## How V1.2 works
 
-## What changed
-
-The CNN recognizes spelling patterns such as Portuguese `ção`. Pooling summarizes those patterns across a phrase but loses much of their order. V0 also encodes each word with the same CNN. A two-head Transformer uses word positions and context to adjust the CNN's 50 language scores.
+[Tokenization](data/tokenization.py) normalizes Unicode and maps characters to IDs. [N-grams](model/ngrams.py) describe each position using one to four characters ending there. For example, the last position in `casa` uses `a`, `sa`, `asa` and `casa`. Each order uses eight dimensions of the same embedding table. Spaces and unknown characters break the sequence.
 
 ```mermaid
 flowchart TD
-    A[Three words] --> B[Character CNN over the phrase]
-    A --> C[Same CNN on each word]
-    B --> D[64 phrase features]
-    C --> E[3 word vectors + positions]
-    E --> F[Transformer encoder + mean pooling]
-    D --> G[Linear classifier]
-    D --> H[Concatenate phrase and context]
-    F --> H
-    H --> I[Linear correction]
-    G --> J[Add scores]
-    I --> J
-    J --> K[Softmax over 50 languages]
+    A[Three words] --> B[Character n-grams · 4 × 8 dimensions]
+    B --> C[Shared CNN on the phrase]
+    B --> D[Shared CNN on each word]
+    C --> E[64 phrase features]
+    D --> F[Three word vectors + positions]
+    F --> G[Two-head Transformer + mean pooling]
+    E --> H[Linear classifier]
+    E --> I[Concatenate phrase and context]
+    G --> I
+    I --> J[Linear correction]
+    H --> K[Add logits]
+    J --> K
+    K --> L[Average windows, then softmax]
 ```
 
-For longer text, WYL averages the scores of overlapping three-word windows **before** softmax. For example, four words produce two windows.
+The [CNN](model/cnn.py) detects local spelling patterns with filters of widths 2, 3 and 5. The [Transformer](model/transformer.py) uses word order and context to adjust the language scores. Both hybrid models average logits across overlapping three-word windows. The original CNN reads the entire phrase in one pass. The [functional API](model/__init__.py) passes weights explicitly and selects the encoder from checkpoint metadata.
 
-## Validation
+## V1.2 evaluation
 
-On the same 5,363,461 validation occurrences of triples absent from training, accuracy rose from **95.72% to 97.25%** (+1.53 percentage points). Both the training data and architecture changed.
+| Split | Triple occurrences | Accuracy | NLL |
+|---|---:|---:|---:|
+| Full revised validation | 8,618,920 | 98.77% | 0.04334 |
+| FLORES-200 dev | 1,094,029 | 93.49% | 0.58424 |
 
-| V0 evaluation | Accuracy |
-|---|---:|
-| Previously unseen triples | 97.25% |
-| Previously seen triples | 98.12% |
-| Combined, 8,619,994 occurrences | **97.58%** |
+Internal recall reached 95% on both seen and unseen triples for 44 of 50 languages. On FLORES-200 dev, 35 of 48 mapped languages reached 95% after grouping varieties. This external evaluation excludes Nigerian Pidgin and Saraiki. Training data and architecture changed together across releases.
 
-The selected checkpoint (step 574,680) reached 95% recall in both groups for 45 of 50 languages. Spanish, Portuguese, Indonesian, Italian and Nigerian Pidgin fell short in at least one group.
-
-## Data and training
-
-V0 expanded Mozilla Common Voice with books and news, then removed reviewed English passages from other language labels. Training grew from 49.04 to 53.11 million distinct triples. [Data preparation](data/README.md) covers sources, filtering, tokenization and local training.
-
-## License
-
-[MIT](LICENSE) covers WYL code and documentation. Third-party material retains its own terms. Training corpora are distributed separately.
+See [data and training](data/README.md) for sources, the standalone training recipe and its limits. [MIT](LICENSE) covers WYL code and documentation. Third-party material retains its own terms. Training corpora are distributed separately.

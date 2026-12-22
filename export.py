@@ -1,4 +1,4 @@
-"""Export V0 inference weights with the original character and language order."""
+"""Export WYL inference weights with the original character and language order."""
 
 import argparse
 from pathlib import Path
@@ -45,14 +45,25 @@ def export(source, destination=None):
     if "experimento" not in state:
         checkpoint, default = legacy_checkpoint(state)
     else:
-        checkpoint, default = hybrid_checkpoint(state), DEFAULT
+        checkpoint = hybrid_checkpoint(state)
+        default = DEFAULT.with_name(checkpoint["architecture"].lower() + ".pt")
     with (destination or default).open("xb") as f:
         torch.save(checkpoint, f)
 
 
 def hybrid_checkpoint(state):
-    if state["experimento"]["variante"] != "V0":
-        raise ValueError("Expected a character-based V0 checkpoint")
+    cfg = state["experimento"]
+    if cfg["variante"] == "V0":
+        architecture = "V0"
+    elif (
+        cfg["variante"] == "V1"
+        and state["plano"]["versao"] == "1.2"
+        and cfg["consulta"]
+        == {"ordens": [1, 2, 3, 4], "largura": 8, "base": 257, "modulo": 10509}
+    ):
+        architecture = "V1.2"
+    else:
+        raise ValueError("Unsupported character encoding or release")
     vocab = state["vocabulario"]
     labels = sorted(vocab["idiomas"].items(), key=lambda item: item[1]["id"])
     languages = {k: r["nome"] for k, r in labels}
@@ -69,9 +80,11 @@ def hybrid_checkpoint(state):
         ".".join(names.get(k, k) for k in key.split(".")): value
         for key, value in state["pesos"].items()
     }
-    create(len(tokens), len(languages), "cpu").load_state_dict(weights)
+    create(
+        len(tokens), len(languages), "cpu", architecture=architecture
+    ).load_state_dict(weights)
     return {
-        "architecture": "V0",
+        "architecture": architecture,
         "step": state["passos"],
         "alpha": state["plano"]["alfa"],
         "weights": weights,

@@ -6,6 +6,7 @@ runs/
 /data/*
 !/data/*.py
 !/data/README.md
+!/data/pidgin-credits.tsv
 !/data/languages.json
 !/data/vocabulary.json
 

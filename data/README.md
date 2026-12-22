@@ -1,4 +1,4 @@
-# Data preparation for V0
+# Data preparation and training
 
 ## Sources and changes
 
@@ -10,7 +10,9 @@ We started with 12,404,776 sentences from the December 2025 [Mozilla Common Voic
 | First books and news | 49,666,154 |
 | Second collection and Indonesian review | 49,832,467 |
 | Broader coverage in five languages | 53,109,308 |
-| V0 after the final review | 53,108,562 |
+| V0 after review | 53,108,562 |
+| Further language-label review | 53,104,977 |
+| V1.2 with additional Nigerian Pidgin | 53,105,171 |
 
 Books came from Project Gutenberg, Internet Archive, Umsida Press, CIFOR-ICRAF and Zenodo. News sources included Rijksoverheid, VOA Indonesia and Wikinews. The last expansion focused on Portuguese, Indonesian, English, Spanish and Italian. Portuguese reached 1,724,663 distinct triples and Indonesian reached 1,021,104. Source licenses vary by work. The additional collections and their review records are not bundled.
 
@@ -34,6 +36,12 @@ These illustrative rows use the Mozilla column names and invented record IDs. Th
 
 [Tokenization](tokenization.py) maps each character, including spaces, to an ID in the [vocabulary](vocabulary.json). ID 0 pads batches and ID 1 represents unseen characters. The model uses 32-dimensional embeddings and 64 filters each of widths 2, 3 and 5. Each word receives two space characters on both sides so even one-letter words support the widest filter.
 
+## V1.2 release
+
+We reviewed suspected language mismatches in Indonesian, Portuguese and Spanish, keeping other labels for shared triples. Conversational replay emphasized English questions and Nigerian Pidgin expressions. Seven [Storybooks Nigeria](https://global-asp.github.io/storybooks-nigeria/stories/pcm/) translations by Anthonia Ujene contributed 194 training triples and 40 validation triples from two held-out stories. See [credits and licenses](pidgin-credits.tsv) for source links and changes.
+
+V1.2 uses the same 32 embedding dimensions split across four character n-gram orders. The release used balanced sampling, cross-entropy and an expected reward for single-label triples. Shared triples used cross-entropy with normalized observed frequencies. The published checkpoint had the lowest pilot negative log-likelihood (NLL) at step 766,240. Its inference weights include the character vocabulary and language order.
+
 ## Run locally
 
 Install ICU development libraries and place the Mozilla archive or extracted `mcv_text_lid.tsv` in `data/`. From the repository root, use fresh output directories.
@@ -47,4 +55,4 @@ python train.py data/processed runs
 
 This rebuilds the Mozilla portion. For previously prepared data, use `python prepare.py /path/to/mozilla-50 data/processed --training /path/to/curadoria-04` instead of the preparation command. The first directory supplies vocabulary and validation. The optional second directory supplies the expanded training Parquet with the same character and class IDs.
 
-The standalone trainer fits the V0 architecture with focal loss and SIGReg. It uses balanced sampling (α = 0), batches of 256 and AdamW. This is a local training recipe. It does not reproduce the published weights or checkpoint selection. Validation in this script covers unseen triples only.
+Choose `--model cnn`, `--model v0` or `--model v1.2` (default) with `python train.py data/processed runs --model v1.2`. Use a fresh output directory for each run. The standalone trainer uses focal loss, SIGReg, balanced sampling (α = 0), batches of 256 and AdamW. It validates on unseen triples only. Reproducing the release also requires the expanded data, conversational replay, reward objective and pilot selection described above.

@@ -1,4 +1,4 @@
-"""Train the three-word CNN and Transformer with temperature sampling."""
+"""Train a WYL architecture with temperature sampling."""
 
 import argparse
 import json
@@ -151,14 +151,14 @@ def validate(weights, stream, n, device, space):
     }
 
 
-def train(data, output, vocab):
+def train(data, output, vocab, architecture="V1.2"):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(SEED)
     noise = torch.Generator().manual_seed(SEED)
     directions = torch.Generator(device=device).manual_seed(SEED)
     limit, n = len(vocab["tokens"]), len(vocab["languages"])
     space = vocab["tokens"][" "]
-    weights = create(limit, n, device)
+    weights = create(limit, n, device, architecture=architecture)
     optimizer = torch.optim.AdamW(weights.parameters(), lr=0.003)
     output.mkdir()
     path = data / "train.parquet"
@@ -188,7 +188,7 @@ def train(data, output, vocab):
         )
         torch.save(
             {
-                "architecture": "V0",
+                "architecture": architecture,
                 "epoch": epoch + 1,
                 "alpha": ALPHA,
                 "weights": weights.state_dict(),
@@ -207,6 +207,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--model", choices=["cnn", "v0", "v1.2"], default="v1.2")
     args = parser.parse_args()
     torch.set_num_threads(2)
     vocabulary = args.data / "vocabulary.json"
@@ -218,4 +219,4 @@ if __name__ == "__main__":
             map_location="cpu",
             weights_only=True,
         )["vocabulary"]
-    train(args.data, args.output, vocab)
+    train(args.data, args.output, vocab, args.model.upper())
